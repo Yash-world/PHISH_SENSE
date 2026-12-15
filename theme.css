@@ -1,0 +1,62 @@
+/* ==========================================================================
+   PhishSense — theme.css
+   Design tokens only. Change colours, fonts and sizing here and every page
+   updates. Component styles live in app.css.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+  /* Typefaces */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --bg:            #f2f4f7;   /* page background */
+  --surface:       #ffffff;   /* cards, panels */
+  --surface-sunk:  #f7f8fa;   /* inputs, tip tiles */
+  --border:        #dde1e8;
+  --border-strong: #c5cbd5;
+
+  /* Text */
+  --ink:       #17212e;
+  --ink-soft:  #3f4b5b;
+  --muted:     #66727f;
+
+  /* Top bar */
+  --bar-bg:     #0f1b2d;
+  --bar-ink:    #c9d3e0;
+  --bar-ink-hi: #ffffff;
+  --bar-accent: #7fa6ff;
+
+  /* Brand / actions */
+  --primary:       #2b59c3;
+  --primary-hover: #234aa3;
+  --primary-tint:  #e8eefb;
+  --focus-ring:    #2b59c3;
+
+  /* Risk colours: fill = charts and bars, ink = text, tint = backgrounds */
+  --risk-low-fill:  #2f9461;
+  --risk-low-ink:   #1d6b43;
+  --risk-low-tint:  #e6f4ec;
+  --risk-med-fill:  #d9930d;
+  --risk-med-ink:   #8a5a00;
+  --risk-med-tint:  #fdf2dc;
+  --risk-high-fill: #c93a2c;
+  --risk-high-ink:  #a42a1d;
+  --risk-high-tint: #fbe9e6;
+
+  /* Gauge (read by the script in dashboard.html) */
+  --gauge-track: #e3e7ed;
+  --gauge-tick:  #aab3bf;
+  --gauge-label: #66727f;
+  --gauge-needle:#17212e;
+
+  /* Shape and spacing */
+  --radius-card:   8px;
+  --radius-field:  6px;
+  --radius-pill:   999px;
+  --shadow-card:   0 1px 2px rgba(15, 27, 45, 0.05);
+  --page-width:    1080px;
+  --gutter:        24px;
+}
