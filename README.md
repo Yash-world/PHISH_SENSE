@@ -21,46 +21,55 @@ A Flask web app that scores **URLs, emails and SMS messages** for phishing risk.
   
 🏠 Home
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ebb7d128-97fe-41cf-aa07-87fdb21be53e" width="800" alt="Home page">
+<img width="1901" height="1080" alt="Screenshot (516)" src="https://github.com/user-attachments/assets/7fc2c694-0e38-4de2-b6b5-4fa6c23db619" />
+
 </p>
 
 
 
 🔗 URL check
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9474165b-3c1b-4ff2-b4f3-81f63b0e1d08" width="800" alt="URL check page">
+ 
+
 </p>
 
 
  📧 Email check
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/4779ccdc-dacb-4e96-9070-a408d11d45bd" width="800" alt="Email check page">
+ 
+
 </p>
 
 💬 SMS check
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/80180f1a-d78b-4595-ab3b-dd6a8945ed42" width="800" alt="SMS check page">
+
+
 </p>
 
 
 
 🔴 Result: high risk 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c6bc7af3-413c-4f80-84b8-ad73dfa9ac49" width="800" alt="High risk result (score)">
-  <img src="https://github.com/user-attachments/assets/80f46785-673f-4e4a-b499-53e0267ae8be" width="800" alt="High risk result (reasons)">
+ <img width="1920" height="912" alt="Screenshot (521)" src="https://github.com/user-attachments/assets/b2f74dde-5d58-4d80-8f00-a5007d75c638" />
+ <img width="1920" height="445" alt="Screenshot (522)" src="https://github.com/user-attachments/assets/d556be52-60e3-4ccb-9ea4-d099fbe9ed57" />
+
+
 </p>
 
 
 
  🟢 Result: low risk
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/43842fcf-19b8-4dbf-aa6f-0a65a1338e32" width="800" alt="Low risk result">
+<img width="1892" height="1080" alt="Screenshot (523)" src="https://github.com/user-attachments/assets/a0d004fd-afe3-4336-a0d3-96cff3d07648" />
+
 </p>
 
 
  🆘 Recovery guidance
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/3536f1d8-4738-4ff2-bd16-2c483fe755b7" width="800" alt="Recovery page">
+![Uploading Screenshot (524).png…]()
+
+
 </p>
 
 
