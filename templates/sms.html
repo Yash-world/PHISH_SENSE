@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishSense — SMS Check</title>
+<!-- Styles: edit static/css/theme.css (colours, fonts) and static/css/app.css (components) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true"></span>PhishSense</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('form') }}">URL</a>
+      <a href="{{ url_for('email_check') }}">Email</a>
+      <a href="{{ url_for('sms_check') }}" class="active" aria-current="page">SMS</a>
+      <a href="{{ url_for('recovery') }}">Recovery</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <h1>SMS phishing check</h1>
+    <p class="sub">Paste SMS text or upload a screenshot to scan.</p>
+  </div>
+  <div class="tool-layout">
+    <section class="card">
+    {% if error %}
+    <div class="alert" role="alert"><span class="icon icon-alert" aria-hidden="true"></span><span>{{ error }}</span></div>
+    {% endif %}
+      <form method="POST" action="{{ url_for('sms_check') }}" enctype="multipart/form-data">
+        <label class="field-label" for="sms">Message text</label>
+        <textarea id="sms" name="sms" class="short" placeholder="Paste SMS content here...">{{ sms or '' }}</textarea>
+      <label class="upload" for="screenshot">
+        <span class="icon icon-upload" aria-hidden="true"></span>
+        <span>Upload SMS screenshot (optional)</span>
+        <span class="upload-name" id="upload-name"></span>
+        <input type="file" id="screenshot" name="screenshot" accept="image/*">
+      </label>
+      <p class="help">PNG, JPG or WEBP, up to 5 MB. Text is read from the image automatically.</p>
+        <button type="submit">Analyse SMS</button>
+      </form>
+      {% if result %}
+      <div class="result-box">
+        <div class="result-text {% if 'High' in result %}high{% elif 'Medium' in result %}med{% else %}low{% endif %}">{{ result }}</div>
+        <div class="risk-pct">Risk Score: {{ risk_percentage }}%</div>
+      </div>
+      {% endif %}
+    </section>
+    <aside class="card">
+      <h2>What to look for</h2>
+      <div class="tips">
+        <div class="tip"><b>Short links</b>bit.ly or tinyurl in SMS hide dangerous destinations from plain sight.</div>
+        <div class="tip"><b>Prize scams</b>&quot;You've won a free gift&quot; is a classic smishing opener. Ignore and delete.</div>
+        <div class="tip"><b>OTP requests</b>No real service asks you to share an OTP you just received via SMS.</div>
+        <div class="tip"><b>ALL CAPS alarm</b>Screaming text is a pressure tactic used to bypass rational thinking.</div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script>
+var shot = document.getElementById('screenshot');
+if (shot) shot.addEventListener('change', function () {
+  document.getElementById('upload-name').textContent = shot.files.length ? shot.files[0].name : '';
+});
+</script>
+<footer class="site-footer"><div>&copy; 2026 PhishSense</div></footer>
+</body>
+</html>

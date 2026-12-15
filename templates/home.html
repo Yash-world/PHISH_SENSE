@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishSense</title>
+<!-- Styles: edit static/css/theme.css (colours, fonts) and static/css/app.css (components) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true"></span>PhishSense</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('home') }}" class="active" aria-current="page">Home</a>
+      <a href="{{ url_for('form') }}">URL</a>
+      <a href="{{ url_for('email_check') }}">Email</a>
+      <a href="{{ url_for('sms_check') }}">SMS</a>
+      <a href="{{ url_for('recovery') }}">Recovery</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  {% if error %}
+  <div class="alert" role="alert"><span class="icon icon-alert" aria-hidden="true"></span><span>{{ error }}</span></div>
+  {% endif %}
+
+  <section class="hero">
+    <h1>Check a link, email or text message before you act on it</h1>
+    <p class="sub">PhishSense scores each submission with a trained model and a rule engine, then lists the reasons behind the result. If you have already replied or clicked, the recovery guide tells you what to do next.</p>
+  </section>
+
+  <div class="tool-grid">
+    <a href="{{ url_for('form') }}" class="tool-card">
+      <span class="icon-wrap"><span class="icon icon-link" aria-hidden="true"></span></span>
+      <span class="card-label">URL check</span>
+      <span class="card-desc">Paste a link and see how risky it looks.</span>
+    </a>
+    <a href="{{ url_for('email_check') }}" class="tool-card">
+      <span class="icon-wrap"><span class="icon icon-mail" aria-hidden="true"></span></span>
+      <span class="card-label">Email check</span>
+      <span class="card-desc">Scan email text or a screenshot of it.</span>
+    </a>
+    <a href="{{ url_for('sms_check') }}" class="tool-card">
+      <span class="icon-wrap"><span class="icon icon-sms" aria-hidden="true"></span></span>
+      <span class="card-label">SMS check</span>
+      <span class="card-desc">Test a suspicious text message and its links.</span>
+    </a>
+    <a href="{{ url_for('recovery') }}" class="tool-card is-recovery">
+      <span class="icon-wrap"><span class="icon icon-recover" aria-hidden="true"></span></span>
+      <span class="card-label">Recovery</span>
+      <span class="card-desc">Step-by-step actions after a compromise.</span>
+    </a>
+  </div>
+
+  <section class="card about-box">
+    <h2>About phishing</h2>
+    <ul>
+      <li>Phishing is a cyber attack using fraudulent emails, messages, or websites to steal personal and financial information.</li>
+      <li>Attackers impersonate trusted organizations to trick users into revealing passwords, credit cards, or account details.</li>
+      <li>Common signs include suspicious sender addresses, urgent requests, spelling errors, and links to duplicate websites.</li>
+      <li>Always verify URLs before clicking and enable two-factor authentication for critical accounts.</li>
+      <li>Use PhishSense tools to check suspicious links and emails before engaging with them.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer"><div>&copy; 2026 PhishSense</div></footer>
+</body>
+</html>

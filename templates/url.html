@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishSense — URL Check</title>
+<!-- Styles: edit static/css/theme.css (colours, fonts) and static/css/app.css (components) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true"></span>PhishSense</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('form') }}" class="active" aria-current="page">URL</a>
+      <a href="{{ url_for('email_check') }}">Email</a>
+      <a href="{{ url_for('sms_check') }}">SMS</a>
+      <a href="{{ url_for('recovery') }}">Recovery</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <h1>URL phishing check</h1>
+    <p class="sub">Paste a suspicious link to analyse its risk level.</p>
+  </div>
+  <div class="tool-layout">
+    <section class="card">
+    {% if error %}
+    <div class="alert" role="alert"><span class="icon icon-alert" aria-hidden="true"></span><span>{{ error }}</span></div>
+    {% endif %}
+      <form method="POST" action="{{ url_for('form') }}">
+        <label class="field-label" for="url">Link to check</label>
+        <input type="text" id="url" name="url" value="{{ url or '' }}" placeholder="https://example-login.verify-bank.com" autocomplete="off" spellcheck="false" required>
+        <button type="submit">Analyse URL</button>
+      </form>
+    </section>
+    <aside class="card">
+      <h2>What to look for</h2>
+      <div class="tips">
+        <div class="tip"><b>Fake subdomains</b>Attackers embed trusted names as subdomains, e.g. paypal.evil.com.</div>
+        <div class="tip"><b>Misspelled domains</b>Subtle typos like g00gle.com or arnazon.com trick users at a glance.</div>
+        <div class="tip"><b>IP address links</b>Legit sites don't use raw IPs like http://192.168.1.1/login.</div>
+        <div class="tip"><b>Excessive slashes</b>URLs with 5+ slashes or double slashes hide the real destination.</div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div>&copy; 2026 PhishSense</div></footer>
+</body>
+</html>

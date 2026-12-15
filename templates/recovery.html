@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishSense — Recovery</title>
+<!-- Styles: edit static/css/theme.css (colours, fonts) and static/css/app.css (components) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true"></span>PhishSense</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('form') }}">URL</a>
+      <a href="{{ url_for('email_check') }}">Email</a>
+      <a href="{{ url_for('sms_check') }}">SMS</a>
+      <a href="{{ url_for('recovery') }}" class="active" aria-current="page">Recovery</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <h1>Incident recovery</h1>
+    <p class="sub">Select what was compromised to get immediate action steps.</p>
+  </div>
+  <div class="recovery-layout">
+    <section class="types" aria-label="Incident type">
+        <button type="button" class="type-btn {% if recovery_type=='password' %}selected{% endif %}" onclick="submit_type('password')"><span class="icon icon-key" aria-hidden="true"></span>Password stolen</button>
+        <button type="button" class="type-btn {% if recovery_type=='bank' %}selected{% endif %}" onclick="submit_type('bank')"><span class="icon icon-bank" aria-hidden="true"></span>Bank details</button>
+        <button type="button" class="type-btn {% if recovery_type=='otp' %}selected{% endif %}" onclick="submit_type('otp')"><span class="icon icon-phone" aria-hidden="true"></span>OTP shared</button>
+        <button type="button" class="type-btn {% if recovery_type=='device' %}selected{% endif %}" onclick="submit_type('device')"><span class="icon icon-laptop" aria-hidden="true"></span>Device hacked</button>
+    </section>
+
+    <section class="card steps-card">
+      {% if steps %}
+      <h2>What to do now</h2>
+      <div class="steps">
+        {% for step in steps %}
+        <div class="step">
+          <div class="step-num">{{ loop.index }}</div>
+          <div class="step-text">{{ step }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% if recovery_type == 'bank' %}
+      <div class="helpline">Cyber Crime Helpline: 1930. Call immediately.</div>
+      {% endif %}
+      {% else %}
+      <div class="empty">Select an incident type to see recovery steps.</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <form method="POST" id="rform" class="hidden-form" action="{{ url_for('recovery') }}">
+    <input type="hidden" name="type" id="rtype">
+  </form>
+
+  <div class="helpline plain">
+    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">Report to the Cybercrime Portal</a>
+  </div>
+</main>
+<script>
+function submit_type(t){document.getElementById('rtype').value=t;document.getElementById('rform').submit()}
+</script>
+<footer class="site-footer"><div>&copy; 2026 PhishSense</div></footer>
+</body>
+</html>
