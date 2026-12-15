@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishSense — Scan Result</title>
+<!-- Styles: edit static/css/theme.css (colours, fonts) and static/css/app.css (components) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true"></span>PhishSense</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('form') }}">URL</a>
+      <a href="{{ url_for('email_check') }}">Email</a>
+      <a href="{{ url_for('sms_check') }}">SMS</a>
+      <a href="{{ url_for('recovery') }}">Recovery</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <h1>{{ scan_type }} scan result</h1>
+    <p class="sub">Combined score from the trained model and the rule engine.</p>
+  </div>
+
+  <!-- RESULT -->
+  <section class="verdict result-label
+    {% if final_score >= 60 %}
+        high
+    {% elif final_score >= 30 %}
+        med
+    {% else %}
+        low
+    {% endif %}">
+    <div class="verdict-title">{{ result.split(' ')[0] }} risk</div>
+    <!-- WARNING -->
+    <div id="risk-warning" class="verdict-note"></div>
+  </section>
+
+  <div class="scan-section">
+
+    <!-- GAUGE -->
+    <section class="card gauge-wrap">
+      <canvas id="gauge" width="320" height="190" role="img" aria-label="Risk gauge"></canvas>
+      <div class="pct-display" id="pct-num">0%</div>
+      <div class="pct-sub">Phishing risk score</div>
+
+      <div class="final-score-box">
+        <div class="final-score-title">Final score</div>
+        <div class="final-score-value" id="final-score">{{ final_score }}%</div>
+      </div>
+
+      <div class="meta">
+        <span class="badge badge-low">0&ndash;29 Safe</span>
+        <span class="badge badge-med">30&ndash;59 Caution</span>
+        <span class="badge badge-high">60+ Danger</span>
+      </div>
+    </section>
+
+    <!-- ML RISK + RULE SCORE -->
+    <section class="card ml-risk-wrap">
+      {% set ml_cls = 'high' if ml_risk >= 60 else ('med' if ml_risk >= 30 else 'low') %}
+      {% set rule_cls = 'high' if rule_score >= 60 else ('med' if rule_score >= 30 else 'low') %}
+
+      <div class="ml-risk-label">
+        <div class="meter-head"><span>ML risk</span><span class="score {{ ml_cls }}">{{ ml_risk }}%</span></div>
+        <div class="meter"><span class="meter-fill {{ ml_cls }}" style="width: {{ ml_risk }}%"></span></div>
+        <p class="meter-note">Probability of phishing from the trained model.</p>
+      </div>
+
+      <div class="rule-score">
+        <div class="meter-head"><span>Rule score</span><span class="score rule-score-value {{ rule_cls }}">{{ rule_score }}%</span></div>
+        <div class="meter"><span class="meter-fill {{ rule_cls }}" style="width: {{ rule_score }}%"></span></div>
+        <p class="meter-note">Points from the hand-written detection rules.</p>
+      </div>
+
+      <p class="formula">Final score = 40% rule score + 60% model score. A hard warning sign raises it to at least 70.</p>
+    </section>
+  </div>
+
+  <!-- REASONS -->
+  <section class="card ml-reasons">
+    <h2>Reasons</h2>
+    <ul>
+      {% for reason in reasons %}
+      <li>
+        {% if reason is mapping %}
+          <span>{{ reason.text }}</span>
+          {% if reason.points %}
+            <strong class="points">+{{ reason.points|int }}</strong>
+          {% endif %}
+        {% else %}
+          <span>{{ reason }}</span>
+        {% endif %}
+      </li>
+      {% else %}
+      <li><span>No specific warning signs were found.</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <a href="{{ back_url }}" class="btn">Check another {{ scan_type }}</a>
+    <a href="{{ url_for('recovery') }}" class="btn btn-primary">Recovery steps</a>
+    <a href="{{ url_for('home') }}" class="btn">Home</a>
+  </div>
+</main>
+<footer class="site-footer"><div>&copy; 2026 PhishSense</div></footer>
+
+<script>
+const RISK = Number({{ final_score|default(0) }});
+
+const canvas = document.getElementById('gauge');
+const ctx = canvas.getContext('2d');
+
+const W = 320, H = 190;
+const cx = 160, cy = 160, r = 110;
+const startAngle = Math.PI;
+const endAngle = 2 * Math.PI;
+
+/* Colours come from static/css/theme.css */
+function token(name, fallback){
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+}
+
+/* Gauge fill colour */
+function colorAt(pct){
+    if(pct < 30) return token('--risk-low-fill', '#2f9461');
+    if(pct < 60) return token('--risk-med-fill', '#d9930d');
+    return token('--risk-high-fill', '#c93a2c');
+}
+
+/* Text colour (darker, readable on light backgrounds) */
+function inkAt(pct){
+    if(pct < 30) return token('--risk-low-ink', '#1d6b43');
+    if(pct < 60) return token('--risk-med-ink', '#8a5a00');
+    return token('--risk-high-ink', '#a42a1d');
+}
+
+/* Warning text */
+function updateWarning(pct){
+    const warning = document.getElementById('risk-warning');
+    if(pct >= 60){
+        warning.textContent = 'Potential phishing detected. Do not click, reply or share any details.';
+    }
+    else if(pct >= 30){
+        warning.textContent = 'Review carefully before proceeding.';
+    }
+    else{
+        warning.textContent = 'No major phishing indicators detected.';
+    }
+    warning.style.color = inkAt(pct);
+}
+
+/* Draw gauge */
+function drawGauge(val){
+    ctx.clearRect(0, 0, W, H);
+
+    /* Track */
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, startAngle, endAngle);
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = token('--gauge-track', '#e3e7ed');
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    /* Risk arc */
+    if(val > 0){
+        const fill = startAngle + (val / 100) * Math.PI;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, startAngle, fill);
+        ctx.lineWidth = 16;
+        ctx.strokeStyle = colorAt(val);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+    }
+
+    /* Tick marks and labels */
+    [0, 25, 50, 75, 100].forEach(t => {
+        const a = Math.PI + (t / 100) * Math.PI;
+        ctx.beginPath();
+        ctx.moveTo(cx + (r + 14) * Math.cos(a), cy + (r + 14) * Math.sin(a));
+        ctx.lineTo(cx + (r + 22) * Math.cos(a), cy + (r + 22) * Math.sin(a));
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = token('--gauge-tick', '#aab3bf');
+        ctx.stroke();
+
+        ctx.fillStyle = token('--gauge-label', '#66727f');
+        ctx.font = '11px "IBM Plex Sans", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(t + '%', cx + (r + 36) * Math.cos(a), cy + (r + 36) * Math.sin(a));
+    });
+
+    /* Needle */
+    const needleAngle = Math.PI + (val / 100) * Math.PI;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + (r - 22) * Math.cos(needleAngle), cy + (r - 22) * Math.sin(needleAngle));
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = token('--gauge-needle', '#17212e');
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    /* Hub */
+    ctx.beginPath();
+    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+    ctx.fillStyle = token('--gauge-needle', '#17212e');
+    ctx.fill();
+}
+
+/* Animation */
+let cur = 0;
+const target = Math.max(0, Math.min(100, RISK));
+const pctEl = document.getElementById('pct-num');
+const finalScoreEl = document.getElementById('final-score');
+
+function step(){
+    if(cur < target){
+        cur = Math.min(cur + 1, target);
+        drawGauge(cur);
+        pctEl.textContent = Math.round(cur) + '%';
+        pctEl.style.color = inkAt(cur);
+        finalScoreEl.textContent = Number(cur).toFixed(2) + '%';
+        updateWarning(cur);
+        requestAnimationFrame(step);
+    }
+    else{
+        drawGauge(target);
+        pctEl.textContent = Number(target).toFixed(2) + '%';
+        pctEl.style.color = inkAt(target);
+        finalScoreEl.textContent = Number(target).toFixed(2) + '%';
+        updateWarning(target);
+    }
+}
+
+/* Start */
+drawGauge(0);
+updateWarning(0);
+requestAnimationFrame(step);
+</script>
+</body>
+</html>
