@@ -62,7 +62,6 @@ A Flask web app that scores **URLs, emails and SMS messages** for phishing risk.
  🆘 Recovery guidance
 <p align="center">
 <img width="1920" height="1016" alt="Screenshot (524)" src="https://github.com/user-attachments/assets/6d2cdcee-014f-4aa5-a5c7-f0ff1767ec7f" />
-
 </p>
 
 
